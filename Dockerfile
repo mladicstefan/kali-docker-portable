@@ -28,8 +28,9 @@ RUN pip install --no-cache-dir \
 
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 
-RUN git clone --depth=1 https://github.com/zsh-users/zsh-autocomplete \
-    ${ZSH_CUSTOM:-/root/.oh-my-zsh/custom}/plugins/zsh-autocomplete
+RUN mkdir -p /root/.oh-my-zsh/custom/plugins/zsh-autocomplete && \
+    curl -fsSL https://github.com/marlonrichert/zsh-autocomplete/archive/refs/heads/main.tar.gz \
+    | tar -xz --strip-components=1 -C /root/.oh-my-zsh/custom/plugins/zsh-autocomplete
 
 COPY config/.zshrc /root/.zshrc
 COPY config/tmux.conf /root/.tmux.conf
@@ -39,4 +40,4 @@ WORKDIR /root/htb
 VOLUME ["/root/htb"]
 
 SHELL ["/bin/zsh", "-c"]
-CMD ["/bin/zsh"]
+CMD ["tmux", "new-session", "-s", "main"]

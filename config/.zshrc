@@ -6,6 +6,10 @@ ZSH_THEME="agnoster"
 plugins=(git z fzf colored-man-pages)
 source $ZSH/oh-my-zsh.sh
 
+if [ -z "$TMUX" ]; then
+  tmux attach-session -t main 2>/dev/null || tmux new-session -s main
+fi
+
 # Python venv
 export PATH="/opt/venv/bin:$PATH"
 

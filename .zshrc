@@ -1,7 +1,7 @@
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="agnoster"
 
-plugins=(git z fzf colored-man-pages zsh-autosuggestions zsh-syntax-highlighting zsh-autocomplete)
+plugins=(git z fzf colored-man-pages zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
 
