@@ -1,0 +1,4 @@
+htb/
+.git/
+*.md
+.env

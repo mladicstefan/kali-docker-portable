@@ -1,0 +1,52 @@
+name: kali-htb
+
+services:
+  kali:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kali-htb:latest
+    container_name: kali-htb
+    hostname: hackbox
+    network_mode: host
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./htb:/root/htb
+      - ./config/.zshrc:/root/.zshrc:ro
+      - ./config/tmux.conf:/root/.tmux.conf:ro
+      - kali-tools-cache:/var/cache/apt
+      - zsh-history:/root/.zsh_history_dir
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_PTRACE
+    deploy:
+      resources:
+        limits:
+          memory: 8g
+        reservations:
+          memory: 512m
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      - TERM=xterm-256color
+      - LANG=C.UTF-8
+      #- HTB_USER=yourusername
+
+  msf:
+    image: metasploitframework/metasploit-framework
+    container_name: kali-msf
+    hostname: msf
+    network_mode: host
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./htb:/home/msf/.msf4/loot
+    profiles: ["msf"]
+
+volumes:
+  kali-tools-cache:
+  zsh-history:
